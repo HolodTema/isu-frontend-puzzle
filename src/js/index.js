@@ -1,8 +1,16 @@
-(function() {
+(function () {
     const PUZZLE_WIDTH_LEN = 9;
     const PUZZLE_HEIGHT_LEN = 6;
 
+    // сколько пикселей разницы по осям x и y между куском пазла и ячейкой пазла
+    // будет достаточно, чтобы установить пазл на место
+    const PUZZLE_DONE_TOLERANCE_PIXELS = 20;
+
     window.dragState = null;
+
+    window.gameState = {
+        puzzlePartsLeft: PUZZLE_HEIGHT_LEN * PUZZLE_WIDTH_LEN
+    };
 
     function generatePuzzleFrame() {
         const puzzleFrame = document.querySelector('.puzzle-frame-container__frame');
@@ -15,6 +23,7 @@
             }
             puzzleFrame.appendChild(puzzleFrameRow);
         }
+        puzzleFrameRowTemplate.remove();
     }
 
     function generatePuzzleParts() {
@@ -41,7 +50,7 @@
         const containerWidth = puzzlePartsContainer.clientWidth;
         const containerHeight = puzzlePartsContainer.clientHeight;
         const children = puzzlePartsContainer.querySelectorAll('.puzzle-part:not(.puzzle-part--template)');
-        for (let puzzlePart of puzzlePartsContainer.children) {
+        for (let puzzlePart of children) {
             puzzlePart.style.left = `${Math.floor(Math.random() * (containerWidth - 50))}px`;
             puzzlePart.style.top = `${Math.floor(Math.random() * (containerHeight - 50))}px`;
         }
@@ -54,9 +63,13 @@
         if (dragState) {
             return;
         }
-        event.preventDefault();            // без выделения текста и т.п.
+        event.preventDefault();
 
         const puzzlePart = event.currentTarget;
+        if (puzzlePart.classList.contains('puzzle-part--done')) {
+            // пазл уже установлен на место, его уже нельзя перемещать
+            return;
+        }
 
         window.dragState = {
             puzzlePart: puzzlePart,
@@ -90,7 +103,37 @@
         if (!dragState || event.pointerId !== dragState.pointerId) return;
 
         dragState.puzzlePart.classList.remove('puzzle-part--dragging');
+        checkIfPuzzlePartDone(dragState.puzzlePart);
         window.dragState = null;
+    }
+
+    function checkIfPuzzlePartDone(puzzlePart) {
+        const puzzleFrameCell = document.querySelector(
+            `.puzzle-frame-container__cell[data-row="${puzzlePart.dataset.row}"][data-column="${puzzlePart.dataset.column}"]`
+        );
+        if (!puzzleFrameCell) return;
+
+        const puzzlePartRect = puzzlePart.getBoundingClientRect();
+        const frameCellRect = puzzleFrameCell.getBoundingClientRect();
+
+        const dx = Math.abs(puzzlePartRect.left - frameCellRect.left);
+        const dy = Math.abs(puzzlePartRect.top - frameCellRect.top);
+        console.log(dx, dy);
+        if (dx < PUZZLE_DONE_TOLERANCE_PIXELS && dy < PUZZLE_DONE_TOLERANCE_PIXELS) {
+            puzzlePart.style.left = `${frameCellRect.left}px`;
+            puzzlePart.style.top = `${frameCellRect.top}px`;
+            puzzlePart.classList.add('puzzle-part--done');
+            gameState.puzzlePartsLeft--;
+            checkWholePuzzleDone();
+
+        }
+    }
+
+    function checkWholePuzzleDone() {
+        if (gameState.puzzlePartsLeft === 0) {
+            const victoryCaption = document.querySelector('.puzzle-frame-container__puzzle-done-caption');
+            victoryCaption.classList.add('puzzle-frame-container__puzzle-done-caption--visible');
+        }
     }
 
     document.addEventListener('pointermove', onPointerMove);

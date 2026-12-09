@@ -23,8 +23,20 @@ body {
     width: 50%;
     position: relative;
     background-color: #D2E9EE;
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+.puzzle-frame-container__puzzle-done-caption {
+    font-size: 20px;
+    visibility: hidden;
+}
+
+.puzzle-frame-container__puzzle-done-caption--visible {
+    visibility: visible;
 }
 
 .puzzle-frame-container__frame {
@@ -59,6 +71,11 @@ body {
 
 .puzzle-part.puzzle-part--template {
     display: none;
+}
+
+.puzzle-part.puzzle-part--done {
+    pointer-events: none;
+    z-index: 10;
 }
 
 .puzzle-part.puzzle-part--dragging {
