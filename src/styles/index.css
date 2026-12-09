@@ -1,0 +1,41 @@
+* { 
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+}
+
+.puzzle-parts-container {
+    height: 100%;
+    width: 50%;
+}
+
+.puzzle-frame-container {
+    height: 100%;
+    width: 50%;
+    background-color: #D2E9EE;
+    display: grid;
+    place-items: center;
+}
+
+.puzzle-frame-container__row {
+    display: flex;
+}
+
+.puzzle-frame-container__row--template {
+    display: none;
+}
+
+.puzzle-frame-container__cell {
+    border: 1px solid black;
+    width: 48px;
+    height: 48px;
+}
