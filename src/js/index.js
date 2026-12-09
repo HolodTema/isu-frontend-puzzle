@@ -30,6 +30,7 @@
                 const xBackgroundPosition = columnIndex * (-50);
                 const yBackgroundPosition = rowIndex * (-50);
                 puzzlePart.style.backgroundPosition = `${xBackgroundPosition}px ${yBackgroundPosition}px`;
+                puzzlePart.addEventListener('pointerdown', onPointerDown);
                 puzzlePartsContainer.appendChild(puzzlePart);
             }
         }
@@ -57,7 +58,7 @@
 
         const puzzlePart = event.currentTarget;
 
-        dragState = {
+        window.dragState = {
             puzzlePart: puzzlePart,
             pointerId: event.pointerId,
             startX: event.clientX,

@@ -54,6 +54,7 @@ body {
     background-size: 450px 300px;
     cursor: grab;
     touch-action: none;
+    z-index: 100;
 }
 
 .puzzle-part.puzzle-part--template {
