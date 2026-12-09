@@ -37,9 +37,9 @@
 
     function placePuzzlePartsRandomly() {
         const puzzlePartsContainer = document.querySelector('.puzzle-parts-container');
-        const containerWidth = getComputedStyle(puzzlePartsContainer, 'width')
-        const containerHeight = getComputedStyle(puzzlePartsContainer, 'height')
-        console.log(containerHeight);
+        const containerWidth = puzzlePartsContainer.clientWidth;
+        const containerHeight = puzzlePartsContainer.clientHeight;
+        const children = puzzlePartsContainer.querySelectorAll('.puzzle-part:not(.puzzle-part--template)');
         for (let puzzlePart of puzzlePartsContainer.children) {
             puzzlePart.style.left = `${Math.floor(Math.random() * (containerWidth - 50))}px`;
             puzzlePart.style.top = `${Math.floor(Math.random() * (containerHeight - 50))}px`;
